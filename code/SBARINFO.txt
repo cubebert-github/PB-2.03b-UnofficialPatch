@@ -1,0 +1,172 @@
+height 32;
+monospacefonts true, "0";
+
+statusbar fullscreen, fullscreenoffsets // ZDoom HUD
+{
+    //health
+    ininventory PowerStrength { drawimage "PSTRA0", 20, -2, centerbottom; }
+    else drawimage "M3DIA0", 20, -2, centerbottom;
+    drawnumber 3, HUDFONT_DOOM, untranslated, health, drawshadow, 82, -20;
+
+    //armor
+    drawimage armoricon, 20, -24, centerbottom;
+    drawnumber 3, HUDFONT_DOOM, untranslated, armor, drawshadow, whennotzero, 82, -39;
+
+    //primary ammo
+    ininventory FreezerPistolToken, 1 { drawimage "MBLKA0", -14, -4, centerbottom; }
+    else { drawimage ammoicon1, -14, -4, centerbottom; }
+    usesammo { ininventory PBInfiniteAmmo, 1 { drawimage "STTINF", -40, -5, centerbottom; }
+    else
+    {
+        ininventory not FreezerPistolToken, 1
+        {
+            drawnumber 3, HUDFONT_DOOM, untranslated, ammo1, drawshadow, -25, -20;
+        }
+    }}
+
+    //grenades and mines
+    ininventory not IsPlayingAsTraditional, 1
+    {
+        drawimage "PGRND0", -15, -66, centerbottom;
+        ininventory PBInfiniteAmmo, 1 { drawimage "STTINF", -40, -70, centerbottom; }
+        else drawnumber 3, HUDFONT_DOOM, untranslated, HandGrenadeAmmo, drawshadow, -26, -92;
+        ininventory IsPlayingAsProjectBrutality, 1
+        {
+            drawimage "LMINA0", -15, -94, centerbottom;
+            ininventory PBInfiniteAmmo, 1 { drawimage "STTINF", -40, -90, centerbottom; }
+            else drawnumber 3, HUDFONT_DOOM, untranslated, MineAmmo, drawshadow, -26, -110;
+        }
+    }
+
+    //secondary ammo
+    usesammo
+    {
+        //cyro rifle needs special treatment
+        ininventory FreezerPistolToken, 1
+        {
+            ininventory PBInfiniteAmmo, 1 { drawimage "STTINF", -40, -5, centerbottom; }
+            else { drawnumber 3, HUDFONT_DOOM, untranslated, PistolBullets, drawshadow, -25, -20; }
+            drawnumber 3, HUDFONT_DOOM, untranslated, FreezerPistolAmmo, drawshadow, -25, -38;
+            drawselectedinventory centerbottom, drawshadow, alwaysshowcounter, HUDFONT_DOOM, -14, -39, -26, -56, untranslated;
+        }
+        else
+        {
+            //secondary ammo and inventory
+            usessecondaryammo
+            {
+                drawnumber 3, HUDFONT_DOOM, untranslated, ammo2, drawshadow, -25, -38;
+                drawselectedinventory centerbottom, drawshadow, alwaysshowcounter, HUDFONT_DOOM, -14, -39, -26, -56, untranslated;
+            }
+            //no secondary ammo
+            usessecondaryammo not
+            {
+                drawselectedinventory centerbottom, drawshadow, alwaysshowcounter, HUDFONT_DOOM, -14, -21, -26, -38, untranslated;
+            }
+        }
+    }
+    
+    // no ammo but inventory
+    usesammo not
+    {
+        drawselectedinventory centerbottom, drawshadow, alwaysshowcounter, HUDFONT_DOOM, -14, -3, -26, -20, untranslated;
+    }
+
+    gamemode deathmatch
+    {
+        drawnumber 2, HUDFONT_DOOM, untranslated, frags, drawshadow, -3, 1;
+    }
+    gamemode singleplayer, cooperative, teamgame
+    {
+        drawkeybar 6, vertical, reverserows, auto, -10, 2, 0, 3, auto;
+    }
+}
+
+statusbar normal // Standard Doom Status bar
+{
+    drawimage "STBAR", 0, 168;
+    drawimage "STTPRCNT", 90, 171;
+    drawimage "STTPRCNT", 221, 171;
+
+    drawnumber 3, HUDFONT_DOOM, untranslated, health, 90, 171;
+    drawnumber 3, HUDFONT_DOOM, untranslated, armor, 221, 171;
+
+    gamemode deathmatch, teamgame
+    {
+        drawnumber 2, HUDFONT_DOOM, untranslated, frags, 138, 171;
+    }
+    gamemode cooperative, singleplayer
+    {
+        drawimage "STARMS", 104, 168;
+    }
+
+    //keys
+    drawswitchableimage keyslot 2 && 5, "nullimage", "STKEYS0", "STKEYS3", "STKEYS6", 239, 171;
+    drawswitchableimage keyslot 3 && 6, "nullimage", "STKEYS1", "STKEYS4", "STKEYS7", 239, 181;
+    drawswitchableimage keyslot 1 && 4, "nullimage", "STKEYS2", "STKEYS5", "STKEYS8", 239, 191;
+
+    //primary ammo
+    ininventory IsPlayingAsTraditional, 1 
+    {
+        ininventory PBInfiniteAmmo, 1 { drawimage "STTINF", 24, 187, centerbottom; }
+        else usesammo { drawnumber 3, HUDFONT_DOOM, untranslated, ammo1, 44, 171; }
+    }
+    else
+    {
+        usesammo { ininventory PBInfiniteAmmo, 1 { drawimage "STTINF", 285, 187, centerbottom; }
+        else
+        {
+            ininventory not FreezerPistolToken, 1
+            {
+                drawnumber 3, HUDFONT_DOOM, untranslated, ammo1, alignment(center), 285, 171;
+            }
+        }}
+    }
+
+    //grenades and mines
+    gamemode cooperative, singleplayer
+    {
+        ininventory not IsPlayingAsTraditional, 1
+        {
+            drawstring "SMALLFONT", untranslated, "G", 120, 186, 0;
+            ininventory PBInfiniteAmmo, 1 { drawimage "STGINF", 133, 193, centerbottom; }
+            else { drawnumber 3, SMALLFONT, untranslated, HandGrenadeAmmo, 138, 186; }
+            ininventory IsPlayingAsProjectBrutality, 1
+            {
+                drawstring "SMALLFONT", untranslated, "M", 120, 175, 0;
+                ininventory PBInfiniteAmmo, 1 { drawimage "STGINF", 133, 182, centerbottom; }
+                else { drawnumber 3, SMALLFONT, untranslated, MineAmmo, 138, 175; }
+            }
+        }
+    }
+
+    //secondary ammo
+    usesammo
+    {
+        //cyro rifle needs special treatment
+        ininventory FreezerPistolToken, 1
+        {
+            ininventory PBInfiniteAmmo, 1 { drawimage "STTINF", 285, 187, centerbottom; }
+            else { drawnumber 3, HUDFONT_DOOM, untranslated, PistolBullets, alignment(center), 285, 171; }
+            drawnumber 3, HUDFONT_DOOM, untranslated, FreezerPistolAmmo, 44, 171;
+        }
+        else
+        {
+            //secondary ammo
+            usessecondaryammo
+            {
+                drawnumber 3, HUDFONT_DOOM, untranslated, ammo2, 44, 171;
+            }
+        }
+    }
+
+    gamemode cooperative, deathmatch, teamgame
+    {
+        drawimage translatable "STFBANY", 144, 169;
+    }
+
+	ininventory PowerStrength { drawimage "STTZERK", 175, 200, centerbottom; }
+
+    drawselectedinventory alwaysshowcounter, HUDFONT_DOOM, 290, 22, 293, 30, Untranslated;
+    drawmugshot 5, disablerampage, 143, 168;
+    }
+}

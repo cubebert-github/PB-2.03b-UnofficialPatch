@@ -1,0 +1,375 @@
+#library "upcvars"
+#include "zcommon.acs"
+
+Script "CheckDemonMorph" (VOID) net
+{
+	if(GetCvar("bd_NoRevenantRune") == 1)
+	{ 
+		SetResultValue(1);
+	}
+	else
+		SetResultValue(0);
+}
+
+Script "ToggleWeaponHellRifle" (VOID) NET
+{
+	if (GetCvar("bd_NoHellRifleWeapon") == 1) 
+	{ 
+		SetActorState(0,"ReplaceToggle"); 
+	}
+}
+
+Script "CheckForAfrit" (VOID) NET
+{
+	if((GetCvar("bd_NoAfrit") == 1) || (GetCvar("BrutalSpawnBalance") == 2))
+	{
+		SetResultValue(1);
+	}
+	else
+		SetResultValue(0);
+}
+
+Script "CheckForBrownImp" (VOID) NET
+{
+	if((GetCvar("bd_NoBrownImps") == 1) || (GetCvar("BrutalSpawnBalance") == 2))
+	{
+		SetResultValue(1);
+	}
+	else
+		SetResultValue(0);
+}
+
+Script "MAP07BossProgressionFix" (VOID) NET
+{
+	if(!StrIcmp(strparam(n:PRINTNAME_LEVEL), "MAP07"))
+	{
+		SetActorState(0,"ReplaceToggle"); 
+	}
+}
+
+Script "PBUnofficialPatchEnter" enter { ACS_NamedExecuteWithResult("PBUnofficialPatch", 0,0,0); }
+Script "PBUnofficialPatchRespawn" respawn { ACS_NamedExecuteWithResult("PBUnofficialPatch", 0,0,0); }
+Script "PBUnofficialPatchReturn" return { ACS_NamedExecuteWithResult("PBUnofficialPatch", 0,0,0); }
+
+Script "PBUnofficialPatch" (VOID)
+{
+	if(!CheckInventory("PBPlayerSpawned"))
+	{
+		if(GetCVar("bd_chainsawstart"))
+		{
+			switch(PlayerClass(PlayerNumber()))
+			{
+				case 0:
+					GiveInventory("Chain_saw", 1);
+					break;
+				case 1:
+					GiveInventory("Vanilla_Chain_saw", 1);
+					break;
+				case 2:
+					GiveInventory("Traditional_Chainsaw", 1);
+					break;
+			}
+		}
+
+		if(GetCVar("sv_shotgunstart") || (GetCVar("bd_shotgunstart")))
+		{
+			switch(PlayerClass(PlayerNumber()))
+			{
+				default:
+					GiveInventory("Shot_Gun", 1);
+					break;
+				case 2:
+					GiveInventory("Traditional_Shotgun", 1);
+					break;
+			}
+		}
+
+		if(GetCVar("bd_backpackstart")) { GiveInventory("AmmoSuply", 1); }
+
+		// Fix for some weapon magazines not being given in modern GZDoom
+		if(StrICmp(strparam(l:"RNDMNU_POLY"),"Poly Renderer (experimental)") != 0)
+		{
+			GiveInventory("DoubleRifleAmmo", GetAmmoCapacity("DoubleRifleAmmo"));
+			GiveInventory("LeftRifleAmmo", GetAmmoCapacity("LeftRifleAmmo"));
+			GiveInventory("PistolAmmo", GetAmmoCapacity("PistolAmmo"));
+			GiveInventory("HandgunAmmo", GetAmmoCapacity("HandgunAmmo"));
+			GiveInventory("LeftPistolAmmo", GetAmmoCapacity("LeftPistolAmmo"));
+			GiveInventory("DoubleASGAmmo", GetAmmoCapacity("DoubleASGAmmo"));
+			GiveInventory("LeftASGAmmo", GetAmmoCapacity("LeftASGAmmo"));
+			GiveInventory("AkimboAmmo", GetAmmoCapacity("AkimboAmmo"));
+			GiveInventory("LeftMagumAmmo", GetAmmoCapacity("LeftMagumAmmo"));
+			GiveInventory("DoublePlasmagunAmmo", GetAmmoCapacity("DoublePlasmagunAmmo"));
+			GiveInventory("LeftPlasmagunAmmo", GetAmmoCapacity("LeftPlasmagunAmmo"));
+			GiveInventory("RightPlasmagunAmmo", GetAmmoCapacity("RightPlasmagunAmmo"));
+			GiveInventory("DualSSGAmmo", GetAmmoCapacity("DualSSGAmmo"));
+			GiveInventory("RightSSGAmmo", GetAmmoCapacity("RightSSGAmmo"));
+			GiveInventory("LeftSSGAmmo", GetAmmoCapacity("LeftSSGAmmo"));
+			GiveInventory("DoubleCarbineAmmo", GetAmmoCapacity("DoubleCarbineAmmo"));
+			GiveInventory("LeftCarbineAmmo", GetAmmoCapacity("LeftCarbineAmmo"));
+			GiveInventory("DoubleM2PlasmagunAmmo", GetAmmoCapacity("DoubleM2PlasmagunAmmo"));
+			GiveInventory("LeftM2PlasmaAmmo", GetAmmoCapacity("LeftM2PlasmaAmmo"));
+			GiveInventory("RightM2PlasmaAmmo", GetAmmoCapacity("RightM2PlasmaAmmo"));
+			GiveInventory("FreezerPistolAmmo", GetAmmoCapacity("FreezerPistolAmmo"));
+			GiveInventory("MP40Ammo", GetAmmoCapacity("MP40Ammo"));
+			GiveInventory("DoubleVanillaRifleAmmo", GetAmmoCapacity("DoubleVanillaRifleAmmo"));
+			GiveInventory("LeftVanillaRifleAmmo", GetAmmoCapacity("LeftVanillaRifleAmmo"));
+			GiveInventory("SSGAmmoCounter2", GetAmmoCapacity("SSGAmmoCounter2"));
+		}
+	}
+	GiveInventory("PBPlayerSpawned", 1);
+
+	if(GetCVar("bd_berserkstart")) { GiveInventory("PowerStrength", 1); }
+
+	ACS_NamedExecuteWithResult("PBUnofficialPatchOnlineWarning",0,0,0);
+
+	while(1)
+	{
+		int buttons = GetPlayerInput(-1, INPUT_BUTTONS);
+		int oldButtons = GetPlayerInput(-1, INPUT_OLDBUTTONS);
+
+		if ((buttons & BT_RELOAD) && !(oldButtons & BT_RELOAD)) { ACS_ExecuteAlways(303,0,0,0,0); }
+		if ((buttons & BT_ZOOM) && !(oldButtons & BT_ZOOM))
+		{
+			if(GetCVar("bd_ZoomFunction")) { ACS_ExecuteAlways(3757,0,0,0,0); }
+			else { ACS_ExecuteAlways(301,0,0,0,0); }
+		}
+
+		if(GetCVar("sv_infiniteammo") || CheckInventory("PowerInfiniteAmmo") || CheckInventory("RuneInfiniteAmmo") || CheckInventory("CustomInfiniteAmmo"))
+		{
+			GiveInventory("PBInfiniteAmmo", 1);
+			GiveInventory("NewClip", GetAmmoCapacity("NewClip"));
+			GiveInventory("PistolBullets", GetAmmoCapacity("PistolBullets"));
+			GiveInventory("NewShell", GetAmmoCapacity("NewShell"));
+			GiveInventory("RocketAmmo", GetAmmoCapacity("RocketAmmo"));
+			GiveInventory("HighExplosiveGrenadeRounds", GetAmmoCapacity("HighExplosiveGrenadeRounds"));
+			GiveInventory("SpecialGrenadeRounds", GetAmmoCapacity("SpecialGrenadeRounds"));
+			GiveInventory("Cell", GetAmmoCapacity("Cell"));
+			GiveInventory("Demonpower", GetAmmoCapacity("Demonpower"));
+			GiveInventory("HandGrenadeAmmo", GetAmmoCapacity("HandGrenadeAmmo"));
+			GiveInventory("MineAmmo", GetAmmoCapacity("MineAmmo"));
+			GiveInventory("MiniHellRocketAmmo", GetAmmoCapacity("MiniHellRocketAmmo"));
+			GiveInventory("Gas", GetAmmoCapacity("Gas"));
+			GiveInventory("MeatshieldGunAmmo", GetAmmoCapacity("MeatshieldGunAmmo"));
+		}
+		else
+		{
+			TakeInventory("PBInfiniteAmmo", 1);
+		}
+
+		if (GetCVar("sv_infiniteinventory"))
+		{
+			if (CheckInventory("HealthBackpack") > 0) { GiveInventory("HealthBackpack", 999); }
+			if (CheckInventory("Swarmers") > 0) { GiveInventory("Swarmers", 999); }
+			if (CheckInventory("ElecPod") > 0) { GiveInventory("ElecPod", 999); }
+		}
+
+		Delay(1);
+	}
+}
+
+// Do I need this online? I'll just ask a friend later.
+Script "PBUnofficialPatchDeath" death
+{
+	TakeInventory("FreezerPistolToken", 1);
+}
+
+Script "PBUnofficialPatchOnlineWarning" (VOID)
+{
+	if (GameType() == GAME_SINGLE_PLAYER || GameType() == GAME_TITLE_MAP) { terminate; }
+	if (PlayerIsBot(PlayerNumber())) { terminate; } // for now...
+
+	if(GetCvar("bd_classicmonsters") == 0 && GetCvar("bd_TraditionalMode") == 0)
+	{
+		switch(PlayerClass(PlayerNumber()))
+		{
+			case 0:
+				terminate;
+				break;
+			default:
+				Print(s:"Please switch to the Project Brutality class.");
+				KickFromGame(PlayerNumber(), "This server uses Project Brutality settings.");
+				break;
+		}
+	}
+	else if(GetCvar("bd_classicmonsters") == 1 && GetCvar("bd_TraditionalMode") == 0)
+	{
+		switch(PlayerClass(PlayerNumber()))
+		{
+			case 1:
+				terminate;
+				break;
+			default:
+				Print(s:"Please switch to the Classic v20b class.");
+				KickFromGame(PlayerNumber(), "This server uses Classic v20b settings.");
+				break;
+		}
+	}
+	else if(GetCvar("bd_classicmonsters") == 1 && GetCvar("bd_TraditionalMode") == 1)
+	{
+		switch(PlayerClass(PlayerNumber()))
+		{
+			case 2:
+				terminate;
+				break;
+			default:
+				Print(s:"Please switch to the Traditional class.");
+				KickFromGame(PlayerNumber(), "This server uses Traditional settings.");
+				break;
+		}
+	}
+}
+
+Script "PBUnofficialPatchGiveInventory" (VOID)
+{
+	if(GameType() != GAME_SINGLE_PLAYER) { terminate; }
+
+	// Weapons
+	switch(PlayerClass(PlayerNumber()))
+	{
+		case 0:
+			GiveInventory("Chain_Saw", 1);
+			GiveInventory("Melee_Attacks", 1);
+			GiveInventory("BDPistol", 1);
+			GiveInventory("Handgun", 1);
+			GiveInventory("DualPistolChecker", 2);
+			GiveInventory("HasTwoPistols", 2);
+			GiveInventory("Revolver", 1);
+			GiveInventory("DualMagnums", 1);
+			GiveInventory("DualMagnumChecker", 4);
+			GiveInventory("HasTwoMagnums", 2);
+			GiveInventory("CompactSMG", 1);
+			GiveInventory("Shot_Gun", 1);
+			GiveInventory("SSG", 1);
+			GiveInventory("DualSSG", 1);
+			GiveInventory("DualSSGChecker", 4);
+			GiveInventory("HasTwoSSG", 2);
+			GiveInventory("AutoShotgun", 1);
+			GiveInventory("DualAutoShotguns", 1);
+			GiveInventory("DualASGChecker", 4);
+			GiveInventory("HasTwoASG", 2);
+			GiveInventory("Rifle", 1);
+			GiveInventory("DualRifles", 2);
+			GiveInventory("DualRifleChecker", 2);
+			GiveInventory("HasTwoRifles", 2);
+			GiveInventory("Mini_Gun", 1);
+			GiveInventory("Carbine", 1);
+			GiveInventory("DualCarbines", 1);
+			GiveInventory("DualCarbineChecker", 4);
+			GiveInventory("HasTwoCarbines", 2);
+			GiveInventory("HMG", 1);
+			GiveInventory("Grenade_Launcher", 1);
+			GiveInventory("Super_Grenade_Launcher", 1);
+			GiveInventory("Rocket_Launcher", 1);
+			GiveInventory("Plasma_Gun", 1);
+			GiveInventory("DualPlasmaRifles", 1);
+			GiveInventory("DualPlasmaChecker", 4);
+			GiveInventory("HasTwoPlasmaRifles", 2);
+			GiveInventory("M2PlasmaRifle", 1);
+			GiveInventory("DualM2PlasmaRifles", 1);
+			GiveInventory("DualM2PlasmaChecker", 4);
+			GiveInventory("HasTwoM2PlasmaRifles", 2);
+			GiveInventory("Rail_Gun", 1);
+			GiveInventory("FreezerRifle", 1);
+			GiveInventory("BHGen", 1);
+			GiveInventory("PlasmaBeam", 1);
+			GiveInventory("BIG_FUCKING_GUN_MKIV", 1);
+			GiveInventory("HellishMissileLauncher", 1);
+			GiveInventory("FlameCannon", 1);
+			GiveInventory("Hell_rifle", 1);
+			GiveInventory("SecretWeapon_MP40", 1);
+			break;
+		case 1:
+			GiveInventory("Vanilla_Chain_saw", 1);
+			GiveInventory("Melee_Attacks", 1);
+			GiveInventory("Rifle", 1);
+			GiveInventory("DualVanillaRifles", 1);
+			GiveInventory("DualVanillaRifleChecker", 2);
+			GiveInventory("HasTwoVanillaRifles", 2);
+			GiveInventory("Shot_Gun", 1);
+			GiveInventory("Vanilla_SSG", 1);
+			GiveInventory("HMG", 1);
+			GiveInventory("Vanilla_Mini_Gun", 1);
+			GiveInventory("Rocket_Launcher", 1);
+			GiveInventory("Plasma_Gun", 1);
+			GiveInventory("DualPlasmaRifles", 1);
+			GiveInventory("DualPlasmaChecker", 4);
+			GiveInventory("HasTwoPlasmaRifles", 2);
+			GiveInventory("BIG_FUCKING_GUN", 1);
+			GiveInventory("HellishMissileLauncher", 1);
+			GiveInventory("FlameCannon", 1);
+			GiveInventory("SecretWeapon_MP40", 1);
+			break;
+		case 2:
+			GiveInventory("Traditional_Chainsaw", 1);
+			GiveInventory("Traditional_Fist", 1);
+			GiveInventory("Traditional_Pistol", 1);
+			GiveInventory("Traditional_Shotgun", 1);
+			GiveInventory("Traditional_SSG", 1);
+			GiveInventory("Traditional_Chaingun", 1);
+			GiveInventory("Traditional_RocketLauncher", 1);
+			GiveInventory("Traditional_PlasmaRifle", 1);
+			GiveInventory("Traditional_BFG", 1);
+			break;
+	}
+	
+	// Weapon upgrades
+	if (CheckInventory("IsPlayingAsProjectBrutality"))
+	{
+		if(GetCvar("bd_NoUpgrades") == 0 && GetCvar("bd_NoLMG") == 0) { GiveInventory("LMG", 1); }
+		if(GetCvar("bd_NoUpgrades") == 0 && GetCvar("bd_NoAutoshotgunUpgrade") == 0) { GiveInventory("AutoshotgunUpgrade", 1); }
+		if(GetCvar("bd_NoUpgrades") == 0 && GetCvar("bd_NoMinigunUpgrade") == 0) { GiveInventory("MinigunUpgrade", 1); }
+		if(GetCvar("bd_NoUpgrades") == 0 && GetCvar("bd_NoDBUpgrade") == 0) { GiveInventory("DragonBreathShellsUpgrade", 1); }
+	}
+
+	// Ammo
+	GiveInventory("NewClip", GetAmmoCapacity("NewClip"));
+	GiveInventory("PistolBullets", GetAmmoCapacity("PistolBullets"));
+	GiveInventory("NewShell", GetAmmoCapacity("NewShell"));
+	GiveInventory("RocketAmmo", GetAmmoCapacity("RocketAmmo"));
+	GiveInventory("HighExplosiveGrenadeRounds", GetAmmoCapacity("HighExplosiveGrenadeRounds"));
+	GiveInventory("SpecialGrenadeRounds", GetAmmoCapacity("SpecialGrenadeRounds"));
+	GiveInventory("Cell", GetAmmoCapacity("Cell"));
+	GiveInventory("Demonpower", GetAmmoCapacity("Demonpower"));
+	GiveInventory("HandGrenadeAmmo", GetAmmoCapacity("HandGrenadeAmmo"));
+	GiveInventory("MineAmmo", GetAmmoCapacity("MineAmmo"));
+	GiveInventory("MiniHellRocketAmmo", GetAmmoCapacity("MiniHellRocketAmmo"));
+	GiveInventory("Gas", GetAmmoCapacity("Gas"));
+	GiveInventory("MeatshieldGunAmmo", GetAmmoCapacity("MeatshieldGunAmmo"));
+
+	// Inventory items
+	if (CheckInventory("IsPlayingAsProjectBrutality"))
+	{
+		GiveInventory("SentryBox", 3);
+		GiveInventory("Beacon", 3);
+		GiveInventory("HealthBackpack", 100);
+		GiveInventory("Swarmers", 5);
+		GiveInventory("ElecPod", 5);
+	}
+	
+	// Keys
+	GiveInventory("BlueCard", 1);
+	GiveInventory("YellowCard", 1);
+	GiveInventory("RedCard", 1);
+	GiveInventory("BlueSkull", 1);
+	GiveInventory("YellowSkull", 1);
+	GiveInventory("RedSkull", 1);
+}
+
+Script "PBUnofficialPatchGiveChainsaw" (VOID)
+{
+	if(GameType() != GAME_SINGLE_PLAYER) { terminate; }
+
+	// Weapons
+	switch(PlayerClass(PlayerNumber()))
+	{
+		case 0:
+			GiveInventory("Chain_Saw", 1);
+			break;
+		case 1:
+			GiveInventory("Vanilla_Chain_saw", 1);
+			break;
+		case 2:
+			GiveInventory("Traditional_Chainsaw", 1);
+			break;
+	}
+}

@@ -1,0 +1,2 @@
+alias pbkfa "pukename PBUnofficialPatchGiveInventory"
+alias pbchoppers "pukename PBUnofficialPatchGiveChainsaw"

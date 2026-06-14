@@ -1,0 +1,7 @@
+server int bd_NoHellRifleWeapon = 0;
+server int bd_NoRevenantRune = 0;
+server bool bd_ChainsawStart = false;
+server bool bd_ShotgunStart = false;
+server bool bd_BackpackStart = false;
+server bool bd_BerserkStart = false;
+server bool bd_ZoomFunction = false;

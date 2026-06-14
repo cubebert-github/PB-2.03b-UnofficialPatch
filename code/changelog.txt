@@ -1,0 +1,64 @@
+v1.0
+---------
+/Bugfixes/
+* Fixed some projectiles not being coop-friendly. The DECORATE from the projectiles are from Blessed_knight's multiplayer patch; it can be found here: https://allfearthesentinel.com/zandronum/download.php?file=project-brutality-v203multiplayer-fix.pk3.
+* Fixed the explosives crate always getting collected even with full explosive ammo.
+* Fixed the player not starting with full magazines for some weapons.
+* Fixed the Mach-3 Minigun making its ready sound when using the quick melee hotkey.
+* Fixed being able to use mines as the Classic v20b class when using an MP40, flame cannon, or hellish missile launcher.
+* Fixed some monster tracers not having any model definitions.
+* Fixed the elite arachnotron not being selectable for removal in the menu.
+* Fixed the autoshotgun drum mag upgrade not being selectable in the menu.
+* Fixed the demon morph rune jumping to the wrong states in its spawn state.
+* Fixed the demon morph rune being interactable for a single tic when it's supposed to be disabled.
+* Fixed the melee attack sprites having a wrong offset.
+* Fixed the melee weapons not having the weapon bob style other weapons share.
+* Fixed the berserked melee uppercut always performing a fatality even with it switched to "Smash Mode".
+* Fixed the berserked melee hook and straight punch not performing a fatality when switched to "Rip and Tear Mode".
+* Fixed the Demolisher having a corrupt sprite that throws out an error message in SLADE3 and doesn't show up in older source ports.
+* Fixed the pump shotgun having missing sprites when using ADS.
+* Fixed the double-barreled shotgun jumping to the wrong state when using the knife combo.
+* Fixed the double-barreled shotgun having a missing reload sprite.
+* Fixed the double-barreled shotgun and BFG9000 not having a message for using the weapon special as the Classic v20b class.
+* Fixed the chainsaw and BFG9000 not showing a message when using the knife combo as the Classic v20b class.
+* Fixed the Project Brutality and Classic v20b classes not starting with certain ammo types.
+* Fixed the BFG MKIV making its ready sound when kicking from alternate fire modes.
+* Fixed certain pickups spawning in the "Brutal Doom Classic" preset when they shouldn't, like the other BFGs.
+* Fixed a couple of decorations being pushable when played in modern GZDoom.
+* Fixed the plasma rifle's weapon special not working when playing as the Classic v20b class.
+* Fixed the thrown demon tech rifle having a blank sprite for one tic.
+* Fixed the classic V20b rifle not having a message for dual-wielding with only one rifle.
+* Fixed the shotgun shell pickups not having any pickup messages.
+* Fixed the empty pistol clips having a blank sprite during its animation.
+* Fixed the railgun not having its weapon offsets properly reset after firing while using the scope.
+* Fixed the railgun not alerting enemies when firing while using the scope.
+* Fixed the cyro rifle alerting enemies when pulling out the pistol.
+* Fixed the Black Hole Generator printing "None" when using the weapon special outside of Zandronum.
+* Fixed one of the gibbing animations for the evil marine.
+
+/Additions/
+* Added an option to go to Zandronum's skirmish multiplayer menu through the Project Brutality settings.
+* Added an option to disable the demon morphs from slain bosses.
+* Added an option to disable the demon tech rifle from spawning like the other PB weapons.
+* Added extra gameplay settings to start with a chainsaw, shotgun, backpack, or berserk pack.
+* Added a console alias to give the player every weapon and item as a substitute for the IDKFA cheat. To activate it, type "pbkfa" in the console; note that this only works in singleplayer.
+* Added a console alias to give the player a chainsaw as a substitute for the IDCHOPPERS cheat. To activate it, type "pbchoppers" in the console; note that this only works in singleplayer.
+* Added pseudo-support for infinite ammo with sv_infiniteammo or any custom powerups that provide infinite ammo. When infinite ammo is activated, every type of ammo will be maxed out on each tic, effectively giving the player unlimited ammo with a somewhat hacky method.
+* Added a new secret notification sound from People Can Fly's Painkiller.
+* Reloading can now be done with ZDoom's weapon reload key.
+* Added a new gameplay setting to determine if pressing ZDoom's weapon zoom key does kicking or quick meleeing. By default, the zoom key kicks.
+* Added a new fullscreen hud and status bar; the FS hud is an enhanced version of the one that comes with ZDoom, while the status bar supports widescreen resolutions and incorporates most of PB's needed UI elements such as a total ammo count and grenade/mine counts.
+
+/Other/
+* Changed how the multiplayer server handles incompatible classes (i.e., playing with the Project Brutality class when the server has cvars set for Classic v20b). It will print a message to the player telling them to switch to the proper class, then it will kick the player to prevent any oddities from using the wrong class.
+* Cheats can now be entered in most difficulty settings without needing to type "sv_cheats 1" in the console.
+* Ported over the blue blood from Brutal Doom v20b, which allows it to be changed with the blood setting like the regular blood.
+* Removed the talking lines when picking up a chainsaw, plasma rifle, or BFG. The voicelines get frequently cut off by other player sounds, and it's likely some people would prefer the voiceless sounds.
+* The player now starts with an extra pistol, SMG, and MP40 round in their inventory, making the starting magazine size consistent with the other weapons.
+* The Demon Tech Rifle can no longer be picked up by the Classic v20b class. It's not known yet if the class was always meant to be able to use the weapon, but since the class didn't start with the HellAmmo actor, there is a possibility that the DTR was always supposed to be exclusive to the PB class.
+* The archvile can no longer spawn afrits and imp variants if they are disabled or the "Brutal Doom Classic" preset is used. Instead, cacodemons and regular imps will take their place.
+* Cleaned up the advanced spawn menus a bit.
+* Switching between inventory items is now instantaneous and no longer displays a bar.
+* On MAP07, mancubi and arachnotron variants will now be forced to their regular counterparts. This is to prevent a bug where the MAP07 map specials trigger prematurly or multiple times after killing each variant.
+* Deselecting the cryo rifle with the pistol drawn now puts it away, along with removing the respective weapon token.
+* Ported over the BrutalTeleportDest actor from Brutal Doom v22, which prevents it from constantly dealing damage to actors not defined by Project Brutality.

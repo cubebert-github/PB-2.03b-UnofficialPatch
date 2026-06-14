@@ -1,0 +1,64 @@
+object LifeSphere2
+{
+    frame SOUL { light SOULSPHERE }
+}
+
+object Big_TreeNew
+{
+    frame TREE { light FATSHADOW  }
+	frame TRE2N { light FIREBARREL }
+}
+
+object Big_Tree2New
+{
+    frame TREE { light FATSHADOW  }
+	frame TRE2N { light FIREBARREL }
+}
+
+object Big_Tree3New
+{
+    frame TREE { light FATSHADOW  }
+	frame TRE2N { light FIREBARREL }
+}
+
+object Big_Tree4New
+{
+    frame TREE { light FATSHADOW  }
+	frame TRE2N { light FIREBARREL }
+}
+
+object TorchTree2New
+{
+    frame TRE1 { light 32SHADOW  }
+}
+
+object NewShellBoxNew
+{
+    frame SBOX { light 1SHADOW  }
+}
+
+object ROCKET2
+{
+    frame MISL { light ROCKETLIGHT }
+}
+
+object ExplosiveBarrel2
+{
+    frame BAR1 { light GREENGOOZ }
+    frame BARB { light GREENGOOZ }
+
+    frame BEXPC { light ROCKET_X1 }
+    frame BEXPD { light ROCKET_X1 }
+    frame BEXPE { light ROCKET_X1 }
+    frame BEXPF { light ROCKET_X1 }
+    frame BEXPG { light ROCKET_X2 }
+    frame BEXPH { light ROCKET_X2 }
+    frame BEXPI { light ROCKET_X2 }
+    frame BEXPJ { light ROCKET_X2 }
+    frame BEXPK { light ROCKET_X2 }
+    frame BEXPL { light ROCKET_X3 }
+    frame BEXPM { light ROCKET_X3 }
+    frame BEXPN { light ROCKET_X3 }
+    frame BEXPO { light ROCKET_X3 }
+    frame BEXPP { light ROCKET_X3 }
+}
