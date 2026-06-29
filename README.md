@@ -31,12 +31,16 @@ The batch file will create a pk3 file which can then be loaded just like the pat
 The unoffical patch was designed under the assumption that any multiplayer servers for it would be for coop/survival, much like the original mod. Any other gamemodes such as deathmatch are unsupported.
 
 The files to force classes are no longer needed, as the patch now automatically kicks players using the incorrect class. By default, the Project Brutality class is the only usable class in the server, but if you want to switch to Classic V20b, you will need to enter the following CVARs into the server:
-'bd_classicmonsters 1'<br/>
-'bd_TraditionalMode 0'
+```
+bd_classicmonsters 1
+bd_TraditionalMode 0
+```
 
 To force the Traditional class and rules, you'll need to enter this instead:
-'bd_classicmonsters 1'<br/>
-'bd_TraditionalMode 1'
+```
+bd_classicmonsters 1
+bd_TraditionalMode 1
+```
 
 It's recommended to have a tag somewhere in the server name or MOTD indicating the class that can be used by the player, although the kick message will inform the player what class should be used.
 
