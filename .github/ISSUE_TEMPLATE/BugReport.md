@@ -13,7 +13,7 @@ Write the source port used when the bug occured.
 Write the list of wads used when the bug occured. Example:
 1. valve.wad
 2. Project Brutality 2.03b.pk3 / project-brutality-v203-3.pk3
-3. Project_Brutality_2.03b_UO_v1.0.pk3
+3. Project_Brutality_2.03b_UO_[VersionNumber].pk3
 
 **Bug Description**
 Write a brief summary of the bug.

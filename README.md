@@ -15,6 +15,8 @@ The unofficial patch needs to be loaded after v2.03b in order to correctly work.
 5. *Doom Visor hud*
 6. *other mods*
 
+The [Ultimate DoomVisor HUD](http://www.moddb.com/mods/brutal-doom/addons/doomvisor-hud-for-pa1nki113r-v51) from saegiru can be loaded as an optional mod with this patch; it adds a new HUD and a few additional features such as a flashlight and a toggleable bleeding system.
+
 ## How to Build (Windows only)
 To compile the latest versions of the unstable patches, follow the instructions on this list:
 
@@ -41,6 +43,8 @@ It's recommended to have a tag somewhere in the server name or MOTD indicating t
 ## Disclaimers
 This patch has not been authorized by pa1nki113r or anyone in the PB team, and therefore, the people mentioned are not responsible for the creation of this patch. Do NOT contact them for bug reports; instead, raise an issue through this repository and I'll try to get around to them. I may not be the most timely with my responses, but I'll make sure to check the repo every now and then.
 
-The recommended source port for Project Brutality v2.03b and this patch is either the latest version of [Zandronum](https://zandronum.com/download) or [GZDoom v2.1.1](https://zdoom.org/files/gzdoom/bin/gzdoom-bin-2-1-1-x64.zip). The patch has been tested with later versions of GZDoom and is confirmed to work with them, but the pre-ZScript builds are still preferred since v2.03b was released before the introduction of ZScript.
+The recommended source port for Project Brutality v2.03b and this patch is either the latest version of [Zandronum](https://zandronum.com/download) or [GZDoom v2.1.1](https://zdoom.org/files/gzdoom/bin/gzdoom-bin-2-1-1-x64.zip). The patch has been tested with later versions of GZDoom and is confirmed to work with them, but the pre-ZScript builds are still preferred since v2.03b was released before the introduction of ZScript and stability is better in those versions.
+
+User-made addons designed for Project Brutality v2.03b will likely not work with this patch loaded, and may need to be updated to accomodate it.
 
 Special thanks to PA1NKI113R and the rest of the PB team for creating Project Brutality, and Sergeant_Mark_IV for creating one of the most influential mods in gaming history: Brutal Doom.
